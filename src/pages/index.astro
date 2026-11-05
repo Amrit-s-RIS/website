@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, photos, scenes, subteams } from '../data/site';
+const heroImage = photos.team || scenes.surface;
+---
+<Base>
+  <section class="hero">
+    <img class="hero-bg" src={heroImage} alt="" width="1376" height="768" fetchpriority="high" />
+    <div class="wrap hero-inner">
+      <h1 class="display">Maelstrom<br />Robotics</h1>
+      <p class="tagline"><span>A rookie underwater robotics team at {site.school}.</span> <span>No robot yet. Big plans.</span></p>
+      <div class="actions">
+        <a class="btn btn-cyan" href="/sponsors/">Support the team</a>
+        <a class="btn btn-line" href="/join/">Join us</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="statement">
+        We started this fall with a goal and not much else: design, build and pilot an underwater
+        robot from scratch, and take it to the <a href="/robot/">MATE ROV Competition</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="split">
+    <img src={photos.rov || scenes.seagrass} alt="" width="1376" height="768" loading="lazy" />
+    <div class="split-copy">
+      <h2 class="display h2">This season</h2>
+      <p class="lead">Our ROV has to replant seagrass, catch a tool before it hits the bottom, and dock cargo in the pool.</p>
+      <p class="lead">Our float has to dive on its own, hold its depth, and radio back what it found.</p>
+      <a class="text-link" href="/robot/">See what we’re building <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap crews-wrap">
+      <h2 class="display h2">The crews</h2>
+      <ul class="crews">
+        {subteams.map((s) => (
+          <li>
+            <h3>{s.name}</h3>
+            <p>{s.line}</p>
+          </li>
+        ))}
+      </ul>
+      <a class="text-link" href="/join/">Find your crew <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="close">
+    <img src={scenes.pool} alt="" width="1376" height="768" loading="lazy" />
+    <div class="wrap close-inner">
+      <h2 class="display">Help us get<br />in the water.</h2>
+      <a class="btn btn-cyan" href="/sponsors/">Become a sponsor</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(calc(100svh - 4.5rem), 52rem); display: grid; align-items: end; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; z-index: -2; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 10, 24, 0.1) 0%, rgba(8, 10, 24, 0.55) 55%, rgba(8, 10, 24, 0.95) 100%); }
+  .hero-inner { padding-block: 8rem clamp(3.5rem, 2rem + 5vw, 6.5rem); }
+  h1 { font-size: clamp(2.5rem, 0.9rem + 7.4vw, 7rem); }
+  .tagline { margin-top: 1.5rem; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); line-height: 1.45; color: #dfe5ec; max-width: 44rem; }
+  .tagline span { display: block; }
+  .actions { margin-top: 2.25rem; display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+  .statement { font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem); line-height: 1.3; max-width: 26em; letter-spacing: -0.01em; }
+  .statement a { color: var(--cyan); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+
+  .split { display: grid; background: var(--bg-2); }
+  @media (min-width: 900px) { .split { grid-template-columns: 1fr 1fr; } }
+  .split img { width: 100%; height: 100%; min-height: 20rem; object-fit: cover; }
+  .split-copy { display: grid; align-content: center; gap: 1.25rem; padding: clamp(3rem, 2rem + 4vw, 6rem) var(--gutter); max-width: 38rem; }
+
+  .crews-wrap { display: grid; gap: 2.5rem; justify-items: start; }
+  .crews { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2rem 2.5rem; }
+  .crews h3 { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--cyan); }
+  .crews p { margin-top: 0.6rem; color: var(--ink-2); }
+
+  .close { position: relative; isolation: isolate; overflow: hidden; }
+  .close img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+  .close::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(8, 10, 24, 0.62); }
+  .close-inner { display: grid; gap: 2rem; justify-items: start; padding-block: clamp(5rem, 3rem + 8vw, 10rem); }
+  .close h2 { font-size: clamp(2.2rem, 1.2rem + 4vw, 4.6rem); }
+</style>
