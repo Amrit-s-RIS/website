@@ -19,8 +19,9 @@ const year = new Date().getFullYear();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#080a18" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0c0811" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/saira-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/vend-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <meta property="og:title" content={pageTitle} />
@@ -36,7 +37,7 @@ const year = new Date().getFullYear();
         <nav class="desk" aria-label="Main">
           <ul>
               {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-              <li><a class="btn btn-cyan join" href="/join/">Join</a></li>
+              <li><a class="btn btn-glow join" href="/join/">Join</a></li>
           </ul>
         </nav>
         <details class="menu">
@@ -44,7 +45,7 @@ const year = new Date().getFullYear();
           <nav aria-label="Main mobile">
             <ul>
               {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a></li>)}
-              <li><a class="btn btn-cyan join" href="/join/">Join</a></li>
+              <li><a class="btn btn-glow join" href="/join/">Join</a></li>
             </ul>
           </nav>
         </details>
@@ -87,7 +88,7 @@ const year = new Date().getFullYear();
 </html>
 
 <style>
-  .skip { position: absolute; left: -999px; top: 0; z-index: 20; padding: 0.7rem 1rem; background: var(--cyan); color: var(--on-cyan); border-radius: 6px; }
+  .skip { position: absolute; left: -999px; top: 0; z-index: 20; padding: 0.7rem 1rem; background: var(--glow); color: var(--on-glow); border-radius: 6px; }
   .skip:focus { left: 1rem; top: 1rem; }
 
   .nav {
@@ -107,7 +108,7 @@ const year = new Date().getFullYear();
     padding-block: 0.5rem; border-bottom: 2px solid transparent;
   }
   nav a:not(.btn):hover { color: var(--ink); }
-  .desk a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--cyan); }
+  .desk a[aria-current='page'] { color: var(--ink); border-bottom-color: var(--glow); }
   .join { min-height: 2.6rem; padding-inline: 1.15rem; }
   .menu { display: none; }
 
@@ -129,7 +130,7 @@ const year = new Date().getFullYear();
     }
     .menu ul { display: flex; flex-direction: column; gap: 0; }
     .menu a:not(.btn) { display: block; padding-block: 0.9rem; border-bottom: 1px solid var(--line); font-size: 1rem; }
-    .menu a[aria-current='page'] { color: var(--cyan); }
+    .menu a[aria-current='page'] { color: var(--glow); }
     .menu .join { margin-top: 1rem; width: 100%; }
   }
 
@@ -140,6 +141,6 @@ const year = new Date().getFullYear();
   .foot-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.5rem; }
   .foot-links ul { display: grid; gap: 0.7rem; }
   .foot-links a { text-decoration: none; color: var(--ink-2); }
-  .foot-links a:hover { color: var(--cyan); }
+  .foot-links a:hover { color: var(--glow); }
   .foot-base { padding-block: 1.25rem 2rem; border-top: 1px solid var(--line); font-size: 0.85rem; }
 </style>

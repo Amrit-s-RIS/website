@@ -1,25 +1,23 @@
 ---
-// Logo concept 4, simplified to read at nav size: a downward depth marker,
-// three current lines narrowing toward the tip, and a dot below.
 interface Props { variant?: 'nav' | 'footer'; wordmark?: boolean; }
 const { variant = 'nav', wordmark = true } = Astro.props;
 ---
 <span class:list={['logo', variant]}>
-  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="butt" stroke-linejoin="miter">
-      <path d="M29 51 L4 6 H60 L35 51" />
-      <path d="M15 16 H49" />
-      <path d="M21 26.5 H43" />
-      <path d="M26.5 37 H37.5" />
-    </g>
-    <circle cx="32" cy="59" r="3.6" fill="currentColor" />
-  </svg>
+  <img
+    class="mark"
+    src="/logo-mark-96.png"
+    srcset="/logo-mark-96.png 1x, /logo-mark-192.png 2x"
+    width="96"
+    height="88"
+    alt=""
+    decoding="async"
+  />
   {wordmark && <span class="word">MAELSTROM</span>}
 </span>
 
 <style>
   .logo { display: inline-flex; align-items: center; gap: 0.6em; line-height: 1; color: var(--ink); }
-  .mark { width: 2em; height: 2em; flex: none; color: var(--cyan); }
+  .mark { width: 2.7em; height: auto; flex: none; filter: brightness(1.45) saturate(1.1); }
   .word { font-family: var(--font-display); font-stretch: 125%; font-weight: 600; letter-spacing: 0.08em; font-size: 1.05em; }
   .footer { font-size: 1.1rem; }
 </style>
