@@ -31,18 +31,26 @@ function Environment() {
   return null
 }
 
+/** Where the float sits: centred above the text on phones and portrait
+ *  screens; otherwise right of the name, kept ~0.3 units in from the edge. */
+function useFloatX(compact: boolean) {
+  const width = useThree((s) => s.viewport.width)
+  return compact ? 0 : Math.min(0.88, width / 2 - 0.3)
+}
+
 function HeroFloat({ pointer, sink, animate, compact, onReady }: Omit<HeroSceneProps, 'frameloop'>) {
   const gltf = useFloatGltf()
   const rig = useMemo(() => buildRig(gltf.scene), [gltf])
   const group = useRef<THREE.Group>(null)
   const spring = useRef({ x: 0, y: 0, vx: 0, vy: 0 })
   const t = useRef(0)
+  const x = useFloatX(compact)
 
   useEffect(() => {
     onReady?.()
   }, [onReady])
 
-  const base = compact ? { x: 0, y: 0.34, s: 1.55 } : { x: 0.88, y: 0.02, s: 2.35 }
+  const base = compact ? { x, y: 0.34, s: 1.55 } : { x, y: 0.02, s: 2.35 }
 
   useFrame((_, dtRaw) => {
     const g = group.current
@@ -72,6 +80,12 @@ function HeroFloat({ pointer, sink, animate, compact, onReady }: Omit<HeroSceneP
   )
 }
 
+/** The whirlpool, centred on the float. */
+function Water({ compact, pointer, sink, animate }: Pick<HeroSceneProps, 'compact' | 'pointer' | 'sink' | 'animate'>) {
+  const x = useFloatX(compact)
+  return <Vortex count={compact ? 3200 : 9000} pointer={pointer} sink={sink} animate={animate} x={x} />
+}
+
 function Lights() {
   return (
     <>
@@ -97,7 +111,7 @@ export default function HeroScene({ frameloop, animate, compact, pointer, sink, 
     >
       <Environment />
       <Lights />
-      <Vortex count={compact ? 3200 : 9000} pointer={pointer} sink={sink} animate={animate} x={compact ? 0 : 0.88} />
+      <Water compact={compact} pointer={pointer} sink={sink} animate={animate} />
       <Suspense fallback={null}>
         <HeroFloat pointer={pointer} sink={sink} animate={animate} compact={compact} onReady={onReady} />
       </Suspense>

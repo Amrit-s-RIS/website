@@ -370,6 +370,15 @@ const depth = sections.find((s) => s.id === 'float')!.depth[0]
       color: var(--color-silt);
     }
   }
+  /* Narrower desktops: slimmer labels so the arc fits. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .part {
+      width: 12.5rem;
+    }
+    .part-name {
+      letter-spacing: 0.1em;
+    }
+  }
 </style>
 
 <script>

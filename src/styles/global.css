@@ -142,6 +142,8 @@ canvas {
   text-transform: uppercase;
   line-height: 0.88;
   letter-spacing: -0.004em;
+  /* compressed widths shrink the space too; keep words apart */
+  word-spacing: 0.08em;
   font-kerning: normal;
 }
 

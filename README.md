@@ -71,7 +71,7 @@ The logo art is only about 300 px wide. If a larger original exists, put it at
 `assets/logo.png` and rerun.
 
 `node scripts/make-og.mjs` (with `npm run preview` running) recaptures the
-social preview image `public/og.png` from the live hero.
+social preview image `public/og.jpg` from the live hero.
 
 ## Checking your work
 

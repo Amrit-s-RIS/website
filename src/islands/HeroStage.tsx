@@ -13,7 +13,8 @@ const HeroScene = lazy(() => import('../three/HeroScene'))
  */
 export default function HeroStage() {
   const reduced = useReducedMotion()
-  const compact = useMediaQuery('(max-width: 767px)')
+  // Phones and portrait tablets: float centred above the name.
+  const compact = useMediaQuery('(max-width: 767px), (max-aspect-ratio: 1/1)')
   const pageVisible = usePageVisible()
   const [inView, setInView] = useState(true)
   const [ready, setReady] = useState(false)

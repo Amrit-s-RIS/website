@@ -29,7 +29,8 @@ export default function FloatViewer() {
     lines: Map<string, SVGLineElement>
     caption: HTMLElement | null
     shown: string
-  }>({ stage: null, items: [], lines: new Map(), caption: null, shown: '' })
+    labelW: number
+  }>({ stage: null, items: [], lines: new Map(), caption: null, shown: '', labelW: 0 })
 
   // Wire up the server-rendered labels, leader lines and zoom buttons.
   useEffect(() => {
@@ -47,7 +48,11 @@ export default function FloatViewer() {
         lines.set(li.dataset.part!, line)
       }
     }
-    dom.current = { stage, items, lines, caption: stage.querySelector<HTMLElement>('[data-part-caption]'), shown: '' }
+    dom.current = { stage, items, lines, caption: stage.querySelector<HTMLElement>('[data-part-caption]'), shown: '', labelW: 0 }
+    // Label width (same for all) — keeps arc labels inside the stage.
+    const measure = () => (dom.current.labelW = items[0]?.offsetWidth ?? 0)
+    measure()
+    window.addEventListener('resize', measure)
     // Reduced motion keeps the calm, static list layout with every label.
     if (reduced) delete stage.dataset.live
     else stage.dataset.live = 'true'
@@ -73,6 +78,7 @@ export default function FloatViewer() {
         li.removeEventListener('pointerleave', leave)
       })
       zoomBtns.forEach((b) => b.removeEventListener('click', onZoom))
+      window.removeEventListener('resize', measure)
       io.disconnect()
     }
   }, [host, reduced])
@@ -158,7 +164,7 @@ export default function FloatViewer() {
         const cy = H * 0.5
         const R = Math.min(W * 0.36, H * 0.44)
         const a = ((-58 + (i / Math.max(1, n - 1)) * 116) * Math.PI) / 180
-        const lx = cx + R * Math.cos(a) + W * 0.06
+        const lx = Math.min(cx + R * Math.cos(a) + W * 0.06, W - dom.current.labelW - 16)
         const ly = cy + R * Math.sin(a)
         li.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`
         const pt = p[id]

@@ -164,8 +164,15 @@ import { hero } from '../content'
   .title {
     font-size: min(10rem, calc(98cqi / 5.6));
     margin: 0;
-    /* keeps the name legible where it crosses the float on narrower screens */
+    /* keeps the name legible if it crosses the float */
     text-shadow: 0 0 2.5rem rgb(3 9 12 / 0.45);
+  }
+  /* Landscape screens: the float stands to the right, so the name stays
+     within ~60% of the width. */
+  @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+    .title {
+      font-size: min(10rem, calc(98cqi / 5.6), 11vw);
+    }
   }
   .line {
     display: block;

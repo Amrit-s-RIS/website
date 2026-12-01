@@ -1,5 +1,5 @@
 /**
- * Social preview image (public/og.png, 1200×630): a real capture of the
+ * Social preview image (public/og.jpg, 1200×630): a real capture of the
  * hero in a visible Edge window, with the nav and gauge hidden.
  * Run against a running preview:  node scripts/make-og.mjs [url]
  * Must live inside the project folder so `playwright` resolves.
@@ -15,6 +15,6 @@ await page.goto(url, { waitUntil: 'networkidle' })
 await page.addStyleTag({ content: '[data-nav], [data-gauge], .hint, .caption, .grain, .actions { display: none !important; } html { scrollbar-width: none; }' })
 await page.mouse.move(1200 * 0.75, 630 * 0.45, { steps: 12 })
 await page.waitForTimeout(3500)
-await page.screenshot({ path: 'public/og.png' })
+await page.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 86 })
 await browser.close()
-console.log('wrote public/og.png')
+console.log('wrote public/og.jpg')
