@@ -135,8 +135,9 @@ canvas {
    end narrower. Archivo's width axis runs 62% (compressed) → 125%. */
 .display {
   --wdth: 72;
+  --squeeze: 0;
   font-family: var(--font-display);
-  font-stretch: calc(var(--wdth) * 1%);
+  font-stretch: calc((var(--wdth) - var(--squeeze)) * 1%);
   font-weight: 860;
   text-transform: uppercase;
   line-height: 0.88;
@@ -172,13 +173,74 @@ canvas {
   max-width: 62ch;
 }
 
-/* A heading line that compresses into place. The wrapper clips the wide
-   first frame so it can never push the page sideways. */
-.press-line {
-  display: block;
-  overflow-x: clip;
-  overflow-y: visible;
-  white-space: nowrap;
+/* ---------- Buttons ---------- */
+
+/* Primary: coral plate with chamfered corners (the logo's armour cut).
+   The chamfer lives on ::before so the focus outline is never clipped. */
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.55rem;
+  font-family: var(--font-display);
+  font-stretch: 100%;
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--color-bone);
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  touch-action: manipulation;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0.7rem 0, 100% 0, 100% calc(100% - 0.7rem), calc(100% - 0.7rem) 100%, 0 100%, 0 0.7rem);
+  transition: background-color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+.btn:active::before {
+  transform: scale(0.97);
+}
+.btn-glow {
+  color: var(--color-abyss);
+}
+.btn-glow::before {
+  background: var(--color-glow);
+}
+/* The glow is light, not paint: a soft halo that breathes on hover. */
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: -45% -20%;
+  z-index: -2;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 107 74 / 0.38), transparent);
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.btn-glow:hover::after,
+.btn-glow:focus-visible::after {
+  opacity: 1;
+}
+.btn-glow:hover::before {
+  background: #ff7d5f;
+}
+.btn-plate::before {
+  background: rgb(233 227 215 / 0.09);
+}
+.btn-plate:hover::before {
+  background: rgb(233 227 215 / 0.17);
 }
 
 /* ---------- Atmosphere ---------- */
@@ -207,10 +269,11 @@ canvas {
   flex: none;
 }
 
-/* Section rhythm */
+/* Section rhythm. Sections sit above the fixed marine-snow layer. */
 .section {
   position: relative;
-  padding-block: clamp(5rem, 3.5rem + 7vw, 9.5rem);
+  z-index: 1;
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
 }
 
 /* Content column, offset from the depth gauge on wide screens */
@@ -227,7 +290,7 @@ canvas {
 }
 @media (min-width: 1024px) {
   .wrap {
-    padding-left: 7.5rem; /* room for the depth gauge */
+    padding-left: 9.5rem; /* room for the depth gauge */
     padding-right: 3rem;
   }
 }

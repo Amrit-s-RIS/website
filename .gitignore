@@ -9,3 +9,7 @@ review-shots/
 .impeccable/
 PRODUCT.md
 .astro/
+
+# Raw CAD exports from Onshape (tens of MB) stay local; the site uses the
+# optimized copies in public/models/ made by `npm run model`.
+assets/*.glb

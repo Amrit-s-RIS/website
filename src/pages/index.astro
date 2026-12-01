@@ -1,21 +1,43 @@
 ---
 import Base from '../layouts/Base.astro'
-import { hero } from '../content'
+import Nav from '../components/Nav.astro'
+import DepthGauge from '../components/DepthGauge.astro'
+import MarineSnow from '../components/MarineSnow.astro'
+import Hero from '../sections/Hero.astro'
+import Origin from '../sections/Origin.astro'
+import FloatShowpiece from '../sections/FloatShowpiece.astro'
+import Mission from '../sections/Mission.astro'
+import Season from '../sections/Season.astro'
+import Crews from '../sections/Crews.astro'
+import Support from '../sections/Support.astro'
+import Footer from '../sections/Footer.astro'
 ---
 
 <Base>
-  <section id="top" class="section">
-    <div class="wrap">
-      <h1 class="display text-[clamp(3.5rem,13vw,11rem)]">
-        {hero.title.map((line) => <span class="press-line">{line}</span>)}
-      </h1>
-      <p class="lede measure mt-8">{hero.lead}</p>
-      <p class="measure mt-4 text-silt">{hero.body}</p>
-    </div>
-  </section>
+  <Fragment slot="chrome">
+    <Nav />
+    <DepthGauge />
+  </Fragment>
+  <MarineSnow />
+  <Hero />
+  <Origin />
+  <FloatShowpiece />
+  <Mission />
+  <Season />
+  <Crews />
+  <Support />
+  <Footer slot="footer" />
 </Base>
 
 <script>
-  import { initLenis } from '../lib/motion'
+  import { initLenis, ScrollTrigger } from '../lib/motion'
+  import { initPressHeadings } from '../scripts/press'
+  import { initMagnetic } from '../scripts/magnetic'
+
   initLenis()
+  initPressHeadings()
+  initMagnetic()
+  // Fonts and lazy scenes change the layout; re-measure scroll triggers.
+  document.fonts?.ready.then(() => ScrollTrigger.refresh())
+  window.addEventListener('load', () => ScrollTrigger.refresh())
 </script>

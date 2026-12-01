@@ -70,11 +70,12 @@ export const hero = {
   primary: { label: 'Become a sponsor', href: '#support' },
   secondary: { label: 'Join the team', href: '#crews' },
   caption: 'Our float, straight from the CAD', // [cad]
-  hint: 'Move to stir the water',
+  hint: 'Move your cursor to stir the water',
+  hintTouch: 'Drag sideways to stir the water',
 }
 
 export const origin = {
-  title: ['Starting', 'from scratch'],
+  title: ['From', 'scratch'],
   statement:
     'We started this fall with a goal and not much else: design, build and pilot an underwater robot from scratch, and take it to the MATE ROV Competition.', // [old]
   body: 'We come from FRC, and underwater is new for all of us. No robot yet. Big plans.', // [brief] [old]
@@ -181,7 +182,7 @@ export const mission = {
 }
 
 export const season = {
-  title: ['Road to Worlds'], // [old]
+  title: ['Road to', 'Worlds'], // [old]
   stops: [
     { name: 'Design', when: 'Fall 2026', now: true },
     { name: 'Build', when: 'Winter 2026–27' },

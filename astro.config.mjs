@@ -25,16 +25,11 @@ export default defineConfig({
         'gsap',
         'gsap/ScrollTrigger',
         'lenis',
-        // CJS deps of the excluded drei package need individual interop
-        '@react-three/drei > stats.js',
-        '@react-three/drei > stats-gl',
-        '@react-three/drei > hls.js',
-        'zustand',
-        'zustand/traditional',
       ],
-      // Norton quarantines the minified drei pre-bundle as a false positive,
-      // which 504s every 3D scene in dev. Serving drei's plain ESM source
-      // avoids creating that file at all. Do NOT add drei to `include`.
+      // This site doesn't use @react-three/drei (three's own loaders and
+      // OrbitControls do the job). If it's ever added: Norton quarantines
+      // drei's minified pre-bundle as a false positive, which 504s every 3D
+      // scene in dev — keep it excluded here and never add it to `include`.
       // Leave Norton alone — this is the agreed workaround.
       exclude: ['@react-three/drei'],
     },
