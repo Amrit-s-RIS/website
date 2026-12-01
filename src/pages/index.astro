@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+import { hero } from '../content'
+---
+
+<Base>
+  <section id="top" class="section">
+    <div class="wrap">
+      <h1 class="display text-[clamp(3.5rem,13vw,11rem)]">
+        {hero.title.map((line) => <span class="press-line">{line}</span>)}
+      </h1>
+      <p class="lede measure mt-8">{hero.lead}</p>
+      <p class="measure mt-4 text-silt">{hero.body}</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initLenis } from '../lib/motion'
+  initLenis()
+</script>

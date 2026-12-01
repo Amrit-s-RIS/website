@@ -1,6 +1,6 @@
 /* Scan only src/ for classes — the repo root holds a 2.8 MB STEP file
    (assets/Float.step) that would stall Tailwind's native content scanner. */
-@import 'tailwindcss' source('.');
+@import 'tailwindcss' source('..');
 
 @theme {
   --font-display: 'Archivo Variable', 'Arial Narrow', 'Helvetica Neue', sans-serif;
