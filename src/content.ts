@@ -11,6 +11,8 @@
  *           2027 Floats! Preview Mission (RANGER), with page numbers
  *   [cad]   assets/Float.step (Onshape export, 2026-11-23); unnamed parts
  *           identified by the team on 2026-11-30
+ *   [rov]   assets/Main Assembly (2).glb — the team's ROV CAD (added
+ *           2026-11-30); shown as-is, no part labels
  *
  * Decisions from the 2026-11-30 interview: no simulator data, no member
  * names, sponsors first, contact form off until a team email is set.
@@ -178,6 +180,8 @@ export const mission = {
     title: 'The ROV',
     body: 'Our main robot, flown from the pool deck through a tether. It has to see, grab, turn, plug in and carry, all underwater. We’re aiming small and light, because MATE rewards it.', // [old]
     status: 'Still in design.', // [old] roadmap: Design is the current stage
+    caption: 'Our ROV, straight from the CAD', // team CAD export, added 2026-11-30
+    hint: 'Drag to turn',
   },
 }
 

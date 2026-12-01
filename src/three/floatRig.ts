@@ -1,18 +1,11 @@
 import * as THREE from 'three'
-import { useLoader } from '@react-three/fiber'
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
+import { preloadDracoGltf, useDracoGltf } from './gltf'
 
 /** Built by scripts/step-to-glb.mjs from assets/Float.step. Y-up, metres. */
 export const MODEL_URL = '/models/float.glb'
 
-let draco: DRACOLoader | null = null
-const withDraco = (loader: GLTFLoader) => {
-  draco ??= new DRACOLoader().setDecoderPath('/draco/')
-  loader.setDRACOLoader(draco)
-}
-export const useFloatGltf = () => useLoader(GLTFLoader, MODEL_URL, withDraco)
-export const preloadFloat = () => useLoader.preload(GLTFLoader, MODEL_URL, withDraco)
+export const useFloatGltf = () => useDracoGltf(MODEL_URL)
+export const preloadFloat = () => preloadDracoGltf(MODEL_URL)
 
 /* Look per part. Colours are the CAD's own (lifted slightly where the
    CAD tone vanishes against dark water). Node names come from the GLB. */
