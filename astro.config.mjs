@@ -14,6 +14,29 @@ export default defineConfig({
   // this the dev server starts on 4321 while the preview waits elsewhere.
   server: { port: Number(process.env.PORT) || 4321 },
   devToolbar: { enabled: false },
+  // Content Security Policy, emitted as a <meta> tag with hashes of
+  // Astro's own inline scripts (island hydration), so no 'unsafe-inline'
+  // for scripts. The 3D model decoder (Draco) needs WebAssembly and a
+  // blob: worker; headings and the depth gauge use inline style="" attrs.
+  // vercel.json adds the header-only rules (no framing, HSTS, nosniff).
+  security: {
+    csp: {
+      directives: [
+        "default-src 'self'",
+        "img-src 'self' data: blob:",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "worker-src 'self' blob:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+        'upgrade-insecure-requests',
+      ],
+      scriptDirective: { resources: ["'self'", "'wasm-unsafe-eval'"] },
+      // style="" attributes only (style-src-attr); <style> stays hashed.
+      styleDirective: { resources: ["'self'", { resource: "'unsafe-inline'", kind: 'attribute' }] },
+    },
+  },
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
@@ -35,6 +58,9 @@ export default defineConfig({
     },
     build: {
       chunkSizeWarningLimit: 1200,
+      // Never inline fonts/images as data: URIs — they'd need a looser CSP
+      // (font-src data:), and separate files cache better anyway.
+      assetsInlineLimit: 0,
     },
   },
 })
