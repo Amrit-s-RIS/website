@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import SceneBoundary from '../components/SceneBoundary'
 import { useMediaQuery, usePageVisible, useReducedMotion } from '../lib/hooks'
 import type { PointerState } from '../three/Vortex'
+import type { HeroLayout } from '../three/HeroRov'
 
 const HeroScene = lazy(() => import('../three/HeroScene'))
 
@@ -21,6 +22,7 @@ export default function HeroStage() {
   const host = useRef<HTMLDivElement>(null)
   const pointer = useRef<PointerState>({ x: 0, y: 0, speed: 0 })
   const sink = useRef(0)
+  const layout = useRef<HeroLayout>({ w: 0, h: 0, copyLeft: 0, copyRight: 0, titleTop: 0, titleBottom: 0 })
 
   useEffect(() => {
     const hero = host.current?.closest('section') as HTMLElement | null
@@ -28,6 +30,28 @@ export default function HeroStage() {
 
     const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { rootMargin: '80px' })
     io.observe(hero)
+
+    // Where the text sits, from layout offsets (unaffected by the intro and
+    // scroll transforms), so the ROV can be placed in the open water.
+    const copy = hero.querySelector<HTMLElement>('.copy')
+    const title = hero.querySelector<HTMLElement>('[data-hero-title]')
+    const sub = hero.querySelector<HTMLElement>('.sub')
+    const measure = () => {
+      if (!copy || !title || !sub) return
+      const titleTop = copy.offsetTop + title.offsetTop
+      layout.current = {
+        w: hero.clientWidth,
+        h: hero.clientHeight,
+        copyLeft: copy.offsetLeft + title.offsetLeft,
+        copyRight: copy.offsetLeft + Math.max(sub.offsetLeft + sub.offsetWidth, 0),
+        titleTop,
+        titleBottom: titleTop + title.offsetHeight,
+      }
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(hero)
+    document.fonts?.ready.then(measure)
 
     let lastX = 0
     let lastY = 0
@@ -87,6 +111,7 @@ export default function HeroStage() {
     hero.addEventListener('touchend', onTouchEnd, { passive: true })
     return () => {
       io.disconnect()
+      ro.disconnect()
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onPointer)
       hero.removeEventListener('touchstart', onTouchStart)
@@ -103,7 +128,7 @@ export default function HeroStage() {
     <div ref={host} className="hero-gl" data-ready={ready ? 'true' : 'false'}>
       <SceneBoundary fallback={null}>
         <Suspense fallback={null}>
-          <HeroScene frameloop={frameloop} animate={!reduced} compact={compact} pointer={pointer} sink={sink} onReady={onReady} />
+          <HeroScene frameloop={frameloop} animate={!reduced} compact={compact} pointer={pointer} sink={sink} layout={layout} onReady={onReady} />
         </Suspense>
       </SceneBoundary>
     </div>

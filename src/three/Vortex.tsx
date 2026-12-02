@@ -35,13 +35,16 @@ const common = /* glsl */ `
   float edgeFade(float fall) {
     return smoothstep(0.0, 0.16, fall) * (1.0 - smoothstep(0.8, 1.0, fall));
   }
-  // Keep the water in front of the hull clear, so specks swirl around the
-  // float instead of reading as if seen through it. (The float stands on
-  // this group's local axis; the camera looks down -z.)
+  // Keep specks out of the float (none swirl inside the clear tube) and
+  // thin them in front of it, so the parts inside read cleanly. (The float
+  // stands on this group's local axis; the camera looks down -z.)
   uniform float uClear;
+  uniform float uCore;
   float hullClear(vec3 p) {
     float d = length(p.xz);
-    return mix(1.0, smoothstep(uClear * 0.45, uClear, d), step(0.0, p.z));
+    float inside = smoothstep(uCore, uCore * 1.7, d);
+    float front = mix(1.0, smoothstep(uClear * 0.45, uClear, d), step(0.0, p.z));
+    return inside * front;
   }
 `
 
@@ -121,6 +124,7 @@ export default function Vortex({
   animate,
   x = 0,
   clear = 0.55,
+  core = 0.12,
 }: {
   count: number
   pointer: React.RefObject<PointerState>
@@ -129,6 +133,8 @@ export default function Vortex({
   x?: number
   /** radius (world units) kept clear of specks in front of the float */
   clear?: number
+  /** radius (world units) kept clear all round the float's axis */
+  core?: number
 }) {
   const pointMat = useRef<THREE.ShaderMaterial>(null)
   const trailMat = useRef<THREE.ShaderMaterial>(null)
@@ -175,6 +181,7 @@ export default function Vortex({
       uStir: { value: 0 },
       uSink: { value: 0 },
       uClear: { value: clear },
+      uCore: { value: core },
       uColor: { value: new THREE.Color('#d7ebe6') },
     }
     return {
@@ -206,6 +213,7 @@ export default function Vortex({
     u.uStir.value = s.stir
     u.uSink.value = (sink.current ?? 0) * 0.55
     u.uClear.value = clear
+    u.uCore.value = core
   })
 
   return (

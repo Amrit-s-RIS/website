@@ -54,10 +54,17 @@ npm run model
   Cube" and the light sensor's chips, which sit 12 cm outside the float in the
   export.
 - **ROV:** `assets/Main Assembly*.glb` (Onshape glTF, 44 MB) → `public/models/rov.glb`
-  (~500 KB). It drops three servos that float outside the frame, merges parts
-  by material, stands it upright, simplifies and compresses. The raw export is
-  **not** in git (`.gitignore`): it's too big. Re-export from Onshape when
-  needed.
+  (~500 KB, for the drag-to-turn viewer) and `public/models/rov-lite.glb`
+  (~190 KB, for the hero, where it's shown small; it also skips parts under
+  25 mm like screws and connectors). It drops three servos that float outside
+  the frame, merges parts by material, stands it upright, simplifies and
+  compresses. The raw export is **not** in git (`.gitignore`): it's too big.
+  Re-export from Onshape when needed.
+
+In the hero, the float's tube is drawn as clear acrylic so the parts inside
+show, and the ROV hovers in whatever open water the text leaves (it hides on
+screens too small to fit it). Both are tuned in `src/three/HeroScene.tsx` and
+`src/three/HeroRov.tsx`.
 
 When the CAD changes, re-export it into `assets/` under the same name and
 rerun `npm run model`.

@@ -71,7 +71,7 @@ export const hero = {
   body: 'This season we’re building our first ROV and a float that dives on its own, for the 2027 MATE ROV Competition.', // [org] [old]
   primary: { label: 'Become a sponsor', href: '#support' },
   secondary: { label: 'Join the team', href: '#crews' },
-  caption: 'Our float, straight from the CAD', // [cad]
+  caption: 'Our float and ROV, straight from the CAD', // [cad] [rov]
   hint: 'Move your cursor to stir the water',
   hintTouch: 'Drag sideways to stir the water',
 }
