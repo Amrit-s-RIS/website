@@ -13,6 +13,13 @@ import { footer, site } from '../content'
     </div>
     <ul class="links">
       {
+        site.contactEmail && (
+          <li>
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>
+          </li>
+        )
+      }
+      {
         footer.links.map((l) => (
           <li>
             <a href={l.href} rel="noopener">

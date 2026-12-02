@@ -35,15 +35,17 @@ function placeOnScreen(L: HeroLayout, W: number, H: number, floatX: number, floa
         { left: L.copyRight + 28, right: floatLeft - 40, top: L.titleBottom + 12, bottom: H - 120, align: 'center' },
       ]
   const maxW = compact ? 190 : 230 // hangs back: smaller than its true size beside the float
+  let best: { cx: number; cy: number; w: number } | null = null
   for (const r of options) {
     const rw = r.right - r.left
     const rh = r.bottom - r.top
     const w = Math.min(rw * 0.9, rh * (ROV_W / ROV_H) * 0.9, maxW)
     if (w < (compact ? 80 : 110) || rh < 60) continue
     const cx = r.align === 'right' ? r.right - w / 2 - 12 : r.left + rw / 2
-    return { cx, cy: r.top + rh / 2, w }
+    // Prefer the first spot; move only if another fits a much bigger ROV.
+    if (!best || w > best.w * 1.35) best = { cx, cy: r.top + rh / 2, w }
   }
-  return null
+  return best
 }
 
 const ease = (t: number) => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3)
@@ -134,7 +136,9 @@ export default function HeroRov({
       cam.position.z - d,
     )
     // Pitched a little nose-down toward the camera so the gripper underneath shows.
-    g.rotation.set(-0.24 + s.y * 0.08, s.yaw, -s.vx * 0.06)
+    // Below eye level it tips further, so the gripper still shows.
+    const below = Math.min(1, Math.max(0, cam.position.y - y))
+    g.rotation.set(-0.24 - below * 0.4 + s.y * 0.08, s.yaw, -s.vx * 0.06)
   })
 
   return (

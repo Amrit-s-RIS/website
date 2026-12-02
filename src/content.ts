@@ -13,9 +13,14 @@
  *           identified by the team on 2026-11-30
  *   [rov]   assets/Main Assembly (2).glb — the team's ROV CAD (added
  *           2026-11-30); shown as-is, no part labels
+ *   [sponsor] StepperOnline's sponsorship email and the team, 2026-12-01:
+ *           StepperOnline gives the team a 10% discount on its products
+ *           (a discount, not donated parts). Kept general for now.
+ *   [team]  team email address, given by the team 2026-12-01
  *
  * Decisions from the 2026-11-30 interview: no simulator data, no member
- * names, sponsors first, contact form off until a team email is set.
+ * names, sponsors first. 2026-12-01: sponsors shown high on the page
+ * (hero + right after "Who we are"), not at the bottom.
  * If a fact changes, change it here — the page has no other copy.
  */
 
@@ -23,11 +28,10 @@ export const site = {
   name: 'Maelstrom Robotics',
   school: 'The Quarry Lane School', // [old] [org]
   /**
-   * Team inbox for the contact form. While empty, the form stays switched
-   * off and the Support section points people to GitHub and the school.
-   * Set it (e.g. 'team@example.org') and the form turns on — no other edits.
+   * Team inbox for the contact form and the footer. If it's ever emptied,
+   * the form switches off and the Sponsors section points people to GitHub.
    */
-  contactEmail: '',
+  contactEmail: 'maelstromrobotics03@gmail.com', // [team]
   github: 'https://github.com/maelstrom-robotics', // [org]
   mateUrl: 'https://materovcompetition.org/2027', // [old]
   year: 2026,
@@ -35,12 +39,13 @@ export const site = {
 
 export const nav = {
   links: [
+    { label: 'Sponsors', href: '#support' },
     { label: 'The float', href: '#float' },
     { label: 'Mission', href: '#mission' },
     { label: 'Season', href: '#season' },
     { label: 'Crews', href: '#crews' },
   ],
-  cta: { label: 'Become a sponsor', href: '#support' },
+  cta: { label: 'Become a sponsor', href: '#partner' },
 }
 
 /**
@@ -57,24 +62,37 @@ export const depths = {
 
 export const sections = [
   { id: 'top', label: 'Surface', depth: [0, 0.5] },
-  { id: 'origin', label: 'Who we are', depth: [0.5, 1.67] },
+  { id: 'origin', label: 'Who we are', depth: [0.5, 1.1] },
+  { id: 'support', label: 'Sponsors', depth: [1.1, 1.67] },
   { id: 'float', label: 'The float', depth: [1.67, 2.33] },
   { id: 'mission', label: 'Mission', depth: [2.33, 3.0] },
-  { id: 'season', label: 'Season', depth: [3.0, 3.4] },
-  { id: 'crews', label: 'Crews', depth: [3.4, 3.75] },
-  { id: 'support', label: 'Support', depth: [3.75, 4.0] },
+  { id: 'season', label: 'Season', depth: [3.0, 3.5] },
+  { id: 'crews', label: 'Crews', depth: [3.5, 4.0] },
 ] as const
 
 export const hero = {
   title: ['Maelstrom', 'Robotics'],
   lead: 'A rookie underwater robotics team at The Quarry Lane School in the Bay Area.', // [org] [brief]
   body: 'This season we’re building our first ROV and a float that dives on its own, for the 2027 MATE ROV Competition.', // [org] [old]
-  primary: { label: 'Become a sponsor', href: '#support' },
+  primary: { label: 'Become a sponsor', href: '#partner' },
   secondary: { label: 'Join the team', href: '#crews' },
   caption: 'Our float and ROV, straight from the CAD', // [cad] [rov]
   hint: 'Move your cursor to stir the water',
   hintTouch: 'Drag sideways to stir the water',
+  sponsorLabel: 'Sponsored by',
 }
+
+/** Sponsors: shown in the hero and at the top of the Sponsors section.
+ *  Logos: drop the file in assets/sponsors/, run npm run sponsors. */
+export const sponsors = [
+  {
+    name: 'StepperOnline',
+    url: 'https://www.omc-stepperonline.com/',
+    domain: 'omc-stepperonline.com',
+    logo: { src: '/sponsors/stepperonline.webp', width: 720, height: 124 },
+    support: 'StepperOnline gives our team a 10% discount on its products.', // [sponsor]
+  },
+]
 
 export const origin = {
   title: ['From', 'scratch'],
@@ -236,8 +254,12 @@ export const crews = {
 }
 
 export const support = {
-  title: ['Help us get', 'in the water'], // [old]
-  lead: 'We’re a first-year team building our first underwater robot from scratch. Your support goes straight into the water.', // [old]
+  title: ['Our sponsors'],
+  thanks: 'Thank you for backing our first season.',
+  pitch: {
+    title: ['Help us get', 'in the water'], // [old]
+    lead: 'We’re a first-year team building our first underwater robot from scratch. Your support goes straight into the water.', // [old]
+  },
   funding: {
     title: 'Where it goes',
     items: [
@@ -253,7 +275,7 @@ export const support = {
   }, // [old]; "build log updates" dropped — this site has no build log
   welcome: 'Companies, families and local businesses are all welcome, and every amount helps.', // [old]
   contact: {
-    title: 'Be our first partner', // [old]
+    title: 'Be our next partner', // [old] said "first"; StepperOnline came on board 2026-12-01
     offline: `Talk to any Maelstrom member at ${site.school} and we’ll get back to you fast.`, // [old]
     githubLabel: 'See our code on GitHub',
     form: {

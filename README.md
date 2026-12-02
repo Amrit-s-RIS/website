@@ -35,7 +35,8 @@ inline scripts. Change both if you add anything served from another domain.
 | What | Where |
 |---|---|
 | Every word on the page | `src/content.ts`, with each claim tagged by its source |
-| Turn on the contact form | set `contactEmail` in `src/content.ts`. Until then the Support section points to GitHub and "talk to any member at school" |
+| Team email (contact form + footer) | `contactEmail` in `src/content.ts`. Emptying it switches the form off; the Sponsors section then points to GitHub |
+| Add a sponsor | Put their logo file (PNG, JPG, WebP or SVG) in `assets/sponsors/`, run `npm run sponsors`, then add them to `sponsors` in `src/content.ts`. They appear in the hero ("Sponsored by") and at the top of the Sponsors section |
 | Colours, type, buttons | `src/styles/global.css` (`@theme` tokens at the top) |
 | Sections | `src/sections/*.astro`, in page order in `src/pages/index.astro` |
 | Section depths on the gauge | `sections` in `src/content.ts` |

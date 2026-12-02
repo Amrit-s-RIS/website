@@ -1,6 +1,6 @@
 ---
 import HeroStage from '../islands/HeroStage'
-import { hero } from '../content'
+import { hero, sponsors } from '../content'
 ---
 
 <section id="top" class="hero" aria-labelledby="hero-title">
@@ -30,9 +30,23 @@ import { hero } from '../content'
     <div class="sub" data-hero-sub>
       <p class="lede">{hero.lead}</p>
       <p class="body">{hero.body}</p>
+      <div class="cta-row">
       <div class="actions">
         <a class="btn btn-glow" href={hero.primary.href} data-scroll data-magnetic>{hero.primary.label}</a>
         <a class="btn btn-plate" href={hero.secondary.href} data-scroll data-magnetic>{hero.secondary.label}</a>
+      </div>
+      {
+        sponsors.length > 0 && (
+          <p class="sponsored">
+            <span class="sponsored-label">{hero.sponsorLabel}</span>
+            {sponsors.map((s) => (
+              <a class="sponsored-plate" href={s.url} rel="noopener">
+                <img src={s.logo.src} alt={s.name} width={s.logo.width} height={s.logo.height} decoding="async" />
+              </a>
+            ))}
+          </p>
+        )
+      }
       </div>
     </div>
   </div>
@@ -198,6 +212,16 @@ import { hero } from '../content'
   }
   .lede {
     color: var(--color-bone);
+    max-width: 34rem;
+  }
+  /* Buttons and the sponsor credit: stacked, or one line where it fits
+     (wide screens), so the credit doesn't push the name up. */
+  .cta-row {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.1rem 2rem;
   }
   .body {
     margin-top: 0.75rem;
@@ -205,7 +229,6 @@ import { hero } from '../content'
     max-width: 44ch;
   }
   .actions {
-    margin-top: 1.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
@@ -217,6 +240,52 @@ import { hero } from '../content'
     }
     .actions .btn {
       padding-inline: 1.05rem;
+    }
+  }
+
+  /* Sponsor credit, in the first screen. Logos sit on a small light plate
+     so their own colours read on dark water. */
+  .sponsored {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.85rem;
+  }
+  .sponsored-label {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--color-silt);
+  }
+  .sponsored-plate {
+    display: inline-grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 0.45rem 0.8rem;
+    background: var(--color-bone);
+    clip-path: polygon(0.5rem 0, 100% 0, 100% calc(100% - 0.5rem), calc(100% - 0.5rem) 100%, 0 100%, 0 0.5rem);
+    transition: background-color 0.25s ease;
+  }
+  .sponsored-plate:hover {
+    background: #f3efe7;
+  }
+  .sponsored-plate img {
+    width: auto;
+    height: 1.65rem;
+  }
+  /* From 1280px the credit fits on the buttons' line (measured: 359 + 24
+     + 260 px inside 656), so it doesn't push the name up; below that it
+     stacks (on one line it would run into the float's caption). Kept
+     after the base rules above so it wins. */
+  @media (min-width: 1280px) {
+    .sub {
+      max-width: 41rem;
+    }
+    .cta-row {
+      gap: 1.1rem 1.5rem;
+    }
+    .sponsored-plate img {
+      height: 1.45rem;
     }
   }
 

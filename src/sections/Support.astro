@@ -1,66 +1,157 @@
 ---
 import PressTitle from '../components/PressTitle.astro'
 import ContactForm from '../islands/ContactForm'
-import { sections, site, support } from '../content'
-const depth = sections.find((s) => s.id === 'support')!.depth[0]
+import { sections, site, sponsors, support } from '../content'
+const range = sections.find((s) => s.id === 'support')!.depth
+const depth = range[0]
+// The pitch sits deeper in the section, so its heading is under a bit more pressure.
+const pitchDepth = range[0] + (range[1] - range[0]) * 0.5
 ---
 
 <section id="support" class="section support" aria-labelledby="support-title">
   <div class="wrap">
-    <PressTitle id="support-title" lines={support.title} depth={depth} fit={5.2} cap={7.5} />
-    <p class="lede lead">{support.lead}</p>
+    <PressTitle id="support-title" lines={support.title} depth={depth} fit={7.8} cap={6.5} />
 
-    <div class="lists">
-      <div>
-        <h3 class="list-title">{support.funding.title}</h3>
-        <ul class="list" data-light-list>
-          {
-            support.funding.items.map((item) => (
-              <li>
-                <span class="photophore" aria-hidden="true" />
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <div>
-        <h3 class="list-title">{support.perks.title}</h3>
-        <ul class="list" data-light-list>
-          {
-            support.perks.items.map((item) => (
-              <li>
-                <span class="photophore" aria-hidden="true" />
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-        <p class="welcome">{support.welcome}</p>
-      </div>
-    </div>
-
-    <div class="contact" id="contact">
-      <h3 class="contact-title">{support.contact.title}</h3>
+    <ul class="sponsors" aria-label="Sponsors">
       {
-        site.contactEmail ? (
-          <ContactForm client:visible email={site.contactEmail} />
-        ) : (
-          <div class="offline">
-            <p class="lede">{support.contact.offline}</p>
-            <a class="btn btn-glow" href={site.github} rel="noopener" data-magnetic>
-              {support.contact.githubLabel}
+        sponsors.map((s) => (
+          <li class="sponsor">
+            <a class="plate" href={s.url} rel="noopener" data-magnetic>
+              <img src={s.logo.src} alt={s.name} width={s.logo.width} height={s.logo.height} loading="lazy" decoding="async" />
             </a>
-          </div>
-        )
+            <div class="sponsor-copy">
+              <p class="sponsor-support">{s.support}</p>
+              <p class="sponsor-thanks">{support.thanks}</p>
+              <a class="sponsor-link" href={s.url} rel="noopener">{s.domain}</a>
+            </div>
+          </li>
+        ))
       }
+    </ul>
+
+    <div class="pitch" id="partner">
+      <PressTitle id="pitch-title" as="h3" lines={support.pitch.title} depth={pitchDepth} fit={6.75} cap={5.5} />
+      <p class="lede lead">{support.pitch.lead}</p>
+
+      <div class="lists">
+        <div>
+          <h4 class="list-title">{support.funding.title}</h4>
+          <ul class="list" data-light-list>
+            {
+              support.funding.items.map((item) => (
+                <li>
+                  <span class="photophore" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h4 class="list-title">{support.perks.title}</h4>
+          <ul class="list" data-light-list>
+            {
+              support.perks.items.map((item) => (
+                <li>
+                  <span class="photophore" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="welcome">{support.welcome}</p>
+        </div>
+      </div>
+
+      <div class="contact" id="contact">
+        <h4 class="contact-title">{support.contact.title}</h4>
+        {
+          site.contactEmail ? (
+            <ContactForm client:visible email={site.contactEmail} />
+          ) : (
+            <div class="offline">
+              <p class="lede">{support.contact.offline}</p>
+              <a class="btn btn-glow" href={site.github} rel="noopener" data-magnetic>
+                {support.contact.githubLabel}
+              </a>
+            </div>
+          )
+        }
+      </div>
     </div>
   </div>
 </section>
 
 <style>
   .support {
-    padding-bottom: clamp(5rem, 3rem + 8vw, 10rem);
+    padding-bottom: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  }
+
+  /* Current sponsors: logo on a light plate (their colours, unaltered). */
+  .sponsors {
+    list-style: none;
+    margin: clamp(2rem, 4vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    gap: 2rem;
+  }
+  .sponsor {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .sponsor {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+    }
+  }
+  .plate {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: clamp(1.25rem, 3vw, 2rem) clamp(1.5rem, 4vw, 2.5rem);
+    background: var(--color-bone);
+    clip-path: polygon(1rem 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%, 0 1rem);
+    transition: background-color 0.25s ease;
+  }
+  .plate:hover {
+    background: #f3efe7;
+  }
+  .plate img {
+    width: 100%;
+    max-width: 22rem;
+    height: auto;
+  }
+  .sponsor-copy {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .sponsor-support {
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+    line-height: 1.4;
+    max-width: 30ch;
+  }
+  .sponsor-thanks {
+    color: var(--color-silt);
+  }
+  .sponsor-link {
+    display: inline-block;
+    padding-block: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 550;
+    color: var(--color-bone);
+    text-decoration: underline;
+    text-decoration-color: var(--color-glow);
+    text-underline-offset: 0.35em;
+    text-decoration-thickness: 1px;
+  }
+  .sponsor-link:hover {
+    color: var(--color-glow);
+  }
+
+  .pitch {
+    margin-top: clamp(4rem, 8vw, 7rem);
   }
   .lead {
     margin-top: clamp(1.5rem, 3vw, 2.25rem);
