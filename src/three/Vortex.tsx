@@ -35,6 +35,14 @@ const common = /* glsl */ `
   float edgeFade(float fall) {
     return smoothstep(0.0, 0.16, fall) * (1.0 - smoothstep(0.8, 1.0, fall));
   }
+  // Keep the water in front of the hull clear, so specks swirl around the
+  // float instead of reading as if seen through it. (The float stands on
+  // this group's local axis; the camera looks down -z.)
+  uniform float uClear;
+  float hullClear(vec3 p) {
+    float d = length(p.xz);
+    return mix(1.0, smoothstep(uClear * 0.45, uClear, d), step(0.0, p.z));
+  }
 `
 
 const pointVertex = /* glsl */ `
@@ -50,9 +58,12 @@ const pointVertex = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
     float dist = -mv.z;
-    gl_PointSize = uSize * aSize * uPixelRatio / dist;
+    // Specks near the camera grow big and soft (out of focus), which puts
+    // them clearly in front of the float rather than on its surface.
+    float near = smoothstep(3.1, 1.7, dist);
+    gl_PointSize = uSize * aSize * uPixelRatio / dist * (1.0 + near * 2.2);
     vGlow = step(0.986, aSeed);
-    vAlpha = edgeFade(fall) * smoothstep(7.5, 1.2, dist);
+    vAlpha = edgeFade(fall) * smoothstep(7.5, 1.2, dist) * hullClear(p) * mix(1.0, 0.45, near);
   }
 `
 const pointFragment = /* glsl */ `
@@ -82,7 +93,7 @@ const trailVertex = /* glsl */ `
     vec3 p = vortex(uTime - aTail * uTrail * (0.6 + aSpeed), fall);
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     gl_Position = projectionMatrix * mv;
-    vAlpha = edgeFade(fall) * smoothstep(7.5, 1.2, -mv.z) * (1.0 - aTail);
+    vAlpha = edgeFade(fall) * smoothstep(7.5, 1.2, -mv.z) * hullClear(p) * (1.0 - aTail);
   }
 `
 const trailFragment = /* glsl */ `
@@ -109,12 +120,15 @@ export default function Vortex({
   sink,
   animate,
   x = 0,
+  clear = 0.55,
 }: {
   count: number
   pointer: React.RefObject<PointerState>
   sink: React.RefObject<number>
   animate: boolean
   x?: number
+  /** radius (world units) kept clear of specks in front of the float */
+  clear?: number
 }) {
   const pointMat = useRef<THREE.ShaderMaterial>(null)
   const trailMat = useRef<THREE.ShaderMaterial>(null)
@@ -160,6 +174,7 @@ export default function Vortex({
       uCenter: { value: new THREE.Vector2() },
       uStir: { value: 0 },
       uSink: { value: 0 },
+      uClear: { value: clear },
       uColor: { value: new THREE.Color('#d7ebe6') },
     }
     return {
@@ -190,6 +205,7 @@ export default function Vortex({
     u.uCenter.value.set(s.x, s.y)
     u.uStir.value = s.stir
     u.uSink.value = (sink.current ?? 0) * 0.55
+    u.uClear.value = clear
   })
 
   return (

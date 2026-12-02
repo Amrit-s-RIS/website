@@ -148,8 +148,16 @@ import { hero } from '../content'
     z-index: 0;
     pointer-events: none;
     background:
-      linear-gradient(to top, rgb(8 24 29 / 0.92) 0%, rgb(8 24 29 / 0.55) 32%, transparent 62%),
+      linear-gradient(to top, rgb(8 24 29 / 0.92) 0%, rgb(8 24 29 / 0.55) 30%, transparent 55%),
       linear-gradient(to right, rgb(8 24 29 / 0.45), transparent 55%);
+  }
+  /* Landscape: shade only behind the text, never over the float. */
+  @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+    .scrim {
+      background:
+        radial-gradient(ellipse 62% 70% at 18% 82%, rgb(8 24 29 / 0.82), transparent 70%),
+        linear-gradient(to right, rgb(8 24 29 / 0.4), transparent 50%);
+    }
   }
 
   .copy {
@@ -171,7 +179,7 @@ import { hero } from '../content'
      within ~60% of the width. */
   @media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
     .title {
-      font-size: min(10rem, calc(98cqi / 5.6), 11vw);
+      font-size: min(10rem, calc(98cqi / 5.6), 10.2vw);
     }
   }
   .line {
@@ -201,6 +209,15 @@ import { hero } from '../content'
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
+  }
+  /* Phones: both buttons on one row, which leaves the float more room. */
+  @media (max-width: 479px) {
+    .actions {
+      gap: 0.6rem;
+    }
+    .actions .btn {
+      padding-inline: 1.05rem;
+    }
   }
 
   .caption {

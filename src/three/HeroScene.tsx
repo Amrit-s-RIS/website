@@ -22,7 +22,9 @@ function Environment() {
     const pmrem = new THREE.PMREMGenerator(gl)
     const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
     scene.environment = env
-    scene.environmentIntensity = 0.32
+    // Strong enough for the hull to pick up soft-box highlights (reads as
+    // solid metal), with the water kept dark by the lights below.
+    scene.environmentIntensity = 0.9
     return () => {
       env.dispose()
       pmrem.dispose()
@@ -35,12 +37,44 @@ function Environment() {
  *  screens; otherwise right of the name, kept ~0.3 units in from the edge. */
 function useFloatX(compact: boolean) {
   const width = useThree((s) => s.viewport.width)
-  return compact ? 0 : Math.min(0.88, width / 2 - 0.3)
+  return compact ? 0 : Math.min(0.95, width / 2 - 0.3)
+}
+
+/**
+ * The hero shows the float closed up, so its hull gets a finish that
+ * reads unmistakably solid: polished satin metal with a clear coat, which
+ * catches long vertical highlights from the studio environment, plus
+ * machined caps. (Colours stay close to the CAD's light grey.)
+ */
+function heroFinish(rig: ReturnType<typeof buildRig>) {
+  const tube = rig.parts.get('tube')
+  if (tube) {
+    tube.material = new THREE.MeshPhysicalMaterial({
+      color: '#b7c2c5',
+      metalness: 0.92,
+      roughness: 0.24,
+      clearcoat: 0.6,
+      clearcoatRoughness: 0.18,
+      envMapIntensity: 1.25,
+    })
+  }
+  for (const name of ['cap_top', 'cap_bottom']) {
+    const cap = rig.parts.get(name)
+    if (cap) {
+      cap.material = new THREE.MeshPhysicalMaterial({
+        color: '#d9dedf',
+        metalness: 0.95,
+        roughness: 0.18,
+        envMapIntensity: 1.3,
+      })
+    }
+  }
+  return rig
 }
 
 function HeroFloat({ pointer, sink, animate, compact, onReady }: Omit<HeroSceneProps, 'frameloop'>) {
   const gltf = useFloatGltf()
-  const rig = useMemo(() => buildRig(gltf.scene), [gltf])
+  const rig = useMemo(() => heroFinish(buildRig(gltf.scene)), [gltf])
   const group = useRef<THREE.Group>(null)
   const spring = useRef({ x: 0, y: 0, vx: 0, vy: 0 })
   const t = useRef(0)
@@ -50,7 +84,8 @@ function HeroFloat({ pointer, sink, animate, compact, onReady }: Omit<HeroSceneP
     onReady?.()
   }, [onReady])
 
-  const base = compact ? { x, y: 0.34, s: 1.55 } : { x, y: 0.02, s: 2.35 }
+  // Compact: between the nav and the name (measured at 375×812 and 768×1024).
+  const base = compact ? { x, y: 0.41, s: 1.25 } : { x, y: 0.02, s: 2.35 }
 
   useFrame((_, dtRaw) => {
     const g = group.current
@@ -83,18 +118,21 @@ function HeroFloat({ pointer, sink, animate, compact, onReady }: Omit<HeroSceneP
 /** The whirlpool, centred on the float. */
 function Water({ compact, pointer, sink, animate }: Pick<HeroSceneProps, 'compact' | 'pointer' | 'sink' | 'animate'>) {
   const x = useFloatX(compact)
-  return <Vortex count={compact ? 3200 : 9000} pointer={pointer} sink={sink} animate={animate} x={x} />
+  return <Vortex count={compact ? 3200 : 9000} pointer={pointer} sink={sink} animate={animate} x={x} clear={compact ? 0.4 : 0.55} />
 }
 
 function Lights() {
   return (
     <>
-      <hemisphereLight args={['#bfe2e4', '#02080a', 0.85]} />
-      {/* Surface light from above */}
-      <directionalLight position={[0.6, 5, 2.2]} intensity={2.4} color="#eef7f4" />
-      {/* Cool rim from behind, separates the hull from the water */}
-      <directionalLight position={[-3.2, 1.2, -2.6]} intensity={1.6} color="#7fc3cb" />
-      <directionalLight position={[2.5, -1.5, 3]} intensity={0.35} color="#9fb9bd" />
+      {/* Low ambient so the hull keeps a lit side and a shadow side. */}
+      <hemisphereLight args={['#bfe2e4', '#02080a', 0.3]} />
+      {/* Key: surface light from above and to the left */}
+      <directionalLight position={[-1.6, 5, 2.6]} intensity={2.8} color="#eef7f4" />
+      {/* Rim from behind-right: a bright edge that cuts the hull out of the water */}
+      <directionalLight position={[3.2, 1.4, -2.4]} intensity={2.6} color="#a6e4ea" />
+      {/* Second rim, left, fainter */}
+      <directionalLight position={[-3.4, 0.6, -2.2]} intensity={1.1} color="#7fc3cb" />
+      <directionalLight position={[2.5, -1.5, 3]} intensity={0.3} color="#9fb9bd" />
     </>
   )
 }
