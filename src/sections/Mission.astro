@@ -1,6 +1,5 @@
 ---
 import PressTitle from '../components/PressTitle.astro'
-import RovViewer from '../islands/RovViewer'
 import { depths, mission, sections } from '../content'
 const depth = sections.find((s) => s.id === 'mission')!.depth[0]
 
@@ -121,28 +120,6 @@ const markers = [
         ))
       }
     </ul>
-
-    <div class="rov">
-      <div class="rov-copy">
-        <h3 class="rov-title">{mission.rov.title}</h3>
-        <p>
-          {mission.rov.body} <span class="rov-status">{mission.rov.status}</span>
-        </p>
-        <p class="rov-caption"><span class="photophore" aria-hidden="true"></span>{mission.rov.caption}</p>
-      </div>
-      <div class="rov-stage" data-rov-stage>
-        <RovViewer client:only="react" />
-        <div class="rov-controls">
-          <button type="button" class="zoom" data-rov-zoom="in" aria-label="Zoom in on the ROV">
-            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.6"></path></svg>
-          </button>
-          <button type="button" class="zoom" data-rov-zoom="out" aria-label="Zoom out from the ROV">
-            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M4 10h12" stroke="currentColor" stroke-width="1.6"></path></svg>
-          </button>
-          <span class="rov-hint">{mission.rov.hint}</span>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -368,88 +345,6 @@ const markers = [
   }
   .task-body {
     margin-top: 0.5rem;
-    color: var(--color-silt);
-  }
-  .rov {
-    margin-top: clamp(3rem, 6vw, 5rem);
-    display: grid;
-    gap: 1.5rem;
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .rov {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: clamp(2rem, 4vw, 4rem);
-    }
-  }
-  .rov-copy {
-    display: grid;
-    gap: 0.9rem;
-    max-width: 44ch;
-  }
-  .rov-title {
-    margin: 0;
-    font-family: var(--font-display);
-    font-stretch: 70%;
-    font-weight: 820;
-    font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
-    text-transform: uppercase;
-    line-height: 0.95;
-  }
-  .rov-status {
-    color: var(--color-glow);
-    font-family: var(--font-display);
-    font-weight: 600;
-  }
-  .rov-caption {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-weight: 500;
-    font-size: 0.85rem;
-    color: var(--color-silt);
-  }
-  .rov-caption .photophore {
-    --size: 0.45rem;
-  }
-  .rov-stage {
-    position: relative;
-    height: clamp(20rem, 42vw, 30rem);
-    background: radial-gradient(closest-side, rgb(106 160 166 / 0.12), transparent);
-  }
-  :global(.rov-viewer) {
-    position: absolute;
-    inset: 0;
-  }
-  .rov-controls {
-    position: absolute;
-    right: 0.5rem;
-    bottom: 0.5rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .rov-controls .zoom {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    color: var(--color-bone);
-    background: rgb(3 9 12 / 0.55);
-    border: 1px solid rgb(147 166 168 / 0.6);
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s;
-  }
-  .rov-controls .zoom:hover {
-    border-color: var(--color-glow);
-    color: var(--color-glow);
-  }
-  .rov-hint {
-    order: -1;
-    margin-right: 0.5rem;
-    font-family: var(--font-display);
-    font-size: 0.8rem;
     color: var(--color-silt);
   }
 </style>

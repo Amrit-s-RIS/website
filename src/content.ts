@@ -12,7 +12,8 @@
  *   [cad]   assets/Float.step (Onshape export, 2026-11-23); unnamed parts
  *           identified by the team on 2026-11-30
  *   [rov]   assets/Main Assembly (2).glb — the team's ROV CAD (added
- *           2026-11-30); shown as-is, no part labels
+ *           2026-11-30); shown as-is, no part labels (parts not yet
+ *           identified by the team)
  *   [sponsor] StepperOnline's sponsorship email and the team, 2026-12-01:
  *           StepperOnline gives the team a 10% discount on its products
  *           (a discount, not donated parts). Kept general for now.
@@ -20,7 +21,8 @@
  *
  * Decisions from the 2026-11-30 interview: no simulator data, no member
  * names, sponsors first. 2026-12-01: sponsors shown high on the page
- * (hero + right after "Who we are"), not at the bottom.
+ * (hero + right after "Who we are"), not at the bottom. 2026-12-04: the
+ * ROV gets its own section again (with a nav link), right after Sponsors.
  * If a fact changes, change it here — the page has no other copy.
  */
 
@@ -40,6 +42,7 @@ export const site = {
 export const nav = {
   links: [
     { label: 'Sponsors', href: '#support' },
+    { label: 'The ROV', href: '#rov' },
     { label: 'The float', href: '#float' },
     { label: 'Mission', href: '#mission' },
     { label: 'Season', href: '#season' },
@@ -63,7 +66,8 @@ export const depths = {
 export const sections = [
   { id: 'top', label: 'Surface', depth: [0, 0.5] },
   { id: 'origin', label: 'Who we are', depth: [0.5, 1.1] },
-  { id: 'support', label: 'Sponsors', depth: [1.1, 1.67] },
+  { id: 'support', label: 'Sponsors', depth: [1.1, 1.4] },
+  { id: 'rov', label: 'The ROV', depth: [1.4, 1.67] },
   { id: 'float', label: 'The float', depth: [1.67, 2.33] },
   { id: 'mission', label: 'Mission', depth: [2.33, 3.0] },
   { id: 'season', label: 'Season', depth: [3.0, 3.5] },
@@ -99,6 +103,15 @@ export const origin = {
   statement:
     'We started this fall with a goal and not much else: design, build and pilot an underwater robot from scratch, and take it to the MATE ROV Competition.', // [old]
   body: 'We come from FRC, and underwater is new for all of us. No robot yet. Big plans.', // [brief] [old]
+}
+
+export const rov = {
+  title: ['The ROV'], // [old] robot page
+  lead: 'Our main robot, flown from the pool deck through a tether. It has to see, grab, turn, plug in and carry, all underwater. We’re aiming small and light, because MATE rewards it.', // [old] robot page
+  jobsLabel: 'This season', // [old] home page
+  jobs: 'Our ROV has to replant seagrass, catch a tool before it hits the bottom, and dock cargo in the pool.', // [old] home page
+  note: 'Straight from our CAD. Still in design.', // [rov]; [old] roadmap: Design is the current stage
+  hint: 'Drag to turn',
 }
 
 export const float = {
@@ -194,13 +207,6 @@ export const mission = {
       body: 'Our float dives by itself, holds 2 meters, goes down to 4, and reports temperature and light all the way back up.',
     }, // [old], depths per [rules]
   ],
-  rov: {
-    title: 'The ROV',
-    body: 'Our main robot, flown from the pool deck through a tether. It has to see, grab, turn, plug in and carry, all underwater. We’re aiming small and light, because MATE rewards it.', // [old]
-    status: 'Still in design.', // [old] roadmap: Design is the current stage
-    caption: 'Our ROV, straight from the CAD', // team CAD export, added 2026-11-30
-    hint: 'Drag to turn',
-  },
 }
 
 export const season = {

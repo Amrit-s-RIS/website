@@ -139,6 +139,7 @@ import { nav } from '../content'
     font-size: 0.95rem;
     color: var(--color-silt);
     text-decoration: none;
+    white-space: nowrap;
     transition: color 0.2s;
   }
   .links a::after {
@@ -163,6 +164,8 @@ import { nav } from '../content'
   }
   .cta {
     display: none;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .menu-btn {
     display: inline-flex;
@@ -185,6 +188,12 @@ import { nav } from '../content'
     }
     .menu-btn {
       display: none;
+    }
+  }
+  /* Six links and the button only just fit on small laptops: tighter spacing there. */
+  @media (min-width: 1024px) and (max-width: 1179px) {
+    .links ul {
+      gap: 1.25rem;
     }
   }
 

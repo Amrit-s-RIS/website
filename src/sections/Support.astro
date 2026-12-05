@@ -4,8 +4,8 @@ import ContactForm from '../islands/ContactForm'
 import { sections, site, sponsors, support } from '../content'
 const range = sections.find((s) => s.id === 'support')!.depth
 const depth = range[0]
-// The pitch sits deeper in the section, so its heading is under a bit more pressure.
-const pitchDepth = range[0] + (range[1] - range[0]) * 0.5
+// The pitch sits at the bottom of the section, so its heading is under a bit more pressure.
+const pitchDepth = range[1]
 ---
 
 <section id="support" class="section support" aria-labelledby="support-title">
